@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domun · Propuesta de Campaña Junio–Julio 2026</title>
+<style>
+  :root{
+    --navy:#0B1B3B; --navy2:#0e2350; --deep:#05101f; --panel:#0d1f44; --panel2:#0c1d40; --line:#21345e; --line2:#1c2c4f;
+    --cyan:#3FE0C7; --teal:#39C6E0; --blue:#2E7DF6; --lila:#9B8CFF; --magenta:#FF4FD8;
+    --white:#fff; --mut:#9FB0D0; --mut2:#6b7ea3;
+    --grad:linear-gradient(100deg,#3FE0C7,#39C6E0,#9B8CFF,#FF4FD8);
+    --producto:#39C6E0; --dommi:#9B8CFF; --academy:#3FE0C7; --mundial:#FF4FD8;
+    --font:'Archivo','Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--deep);font-family:var(--font);color:var(--white);line-height:1.5}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  a{color:var(--teal)}
+
+  /* top nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(5,16,31,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+  nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+  nav .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px}
+  nav .dia{width:18px;height:18px;border-radius:5px;background:var(--grad);transform:rotate(45deg)}
+  nav .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;font-size:13px;font-weight:600}
+  nav .links a{color:var(--mut);text-decoration:none}
+  nav .links a:hover{color:#fff}
+  .btn{background:var(--grad);color:#06121f;border:0;border-radius:30px;padding:9px 18px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+
+  section{padding:70px 0;border-bottom:1px solid var(--line2)}
+  .eyebrow{color:var(--cyan);font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:13px;margin-bottom:14px}
+  h1{font-size:72px;line-height:.96;font-weight:800;letter-spacing:-2px}
+  h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:40px;font-weight:800;letter-spacing:-1px;margin-bottom:10px}
+  h2 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sectlead{color:var(--mut);font-size:18px;max-width:68ch;margin-bottom:34px}
+
+  /* hero */
+  .hero{padding:90px 0 80px;background:radial-gradient(120% 80% at 85% 0%,#16306a 0%,var(--navy) 50%,var(--deep) 100%);position:relative;overflow:hidden}
+  .hero .ribbon{position:absolute;right:-160px;top:-120px;width:760px;height:760px;background:var(--grad);opacity:.14;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;transform:rotate(-18deg);filter:blur(3px)}
+  .hero .sub{margin-top:22px;font-size:21px;color:var(--mut);max-width:52ch}
+  .hero .tags{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+  .doc-meta{margin-top:40px;display:flex;gap:34px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+  .doc-meta b{color:#fff;display:block;font-size:15px}
+
+  .pill{display:inline-block;padding:8px 16px;border-radius:30px;font-size:13px;font-weight:700;border:1px solid var(--line);color:#cfe0ff;background:#0f2247}
+  .pill.grad{background:var(--grad);color:#06121f;border:0}
+
+  /* cards */
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+  .card h3{font-size:20px;font-weight:800;margin-bottom:8px}
+  .card p{color:var(--mut);font-size:14.5px}
+  .role{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+
+  .kpi{font-size:54px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .kpi-lab{color:var(--mut);font-size:14px;font-weight:600;margin-top:8px}
+
+  /* modes */
+  .modebox{border-radius:18px;padding:26px;border:1px solid var(--line)}
+  .modebox.prod{background:linear-gradient(160deg,#0e2350,#0a1730)}
+  .modebox.mun{background:linear-gradient(120deg,#15123a,#241038);position:relative;overflow:hidden}
+  .modebox.mun:after{content:"";position:absolute;right:-60px;top:-30px;width:260px;height:160px;background:var(--grad);opacity:.5;border-radius:60% 40% 50% 50%;transform:rotate(-18deg)}
+  .modebox h3{font-size:22px;font-weight:800;margin-bottom:8px}
+  .modebox .tag{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line2);vertical-align:middle}
+  th{color:var(--cyan);text-transform:uppercase;letter-spacing:1px;font-size:11px}
+  .tag{font-size:11px;padding:4px 10px;border-radius:20px;font-weight:800;white-space:nowrap;color:#06121f}
+  tr.mun td{background:rgba(255,79,216,.06)}
+
+  /* piece card */
+  .piece{display:grid;grid-template-columns:340px 1fr;gap:34px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:20px;align-items:start}
+  .piece.mun{border-color:rgba(255,79,216,.4)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{font-size:11px;font-weight:800;padding:5px 11px;border-radius:20px}
+  .chip.out{border:1px solid var(--line);color:#cfe0ff}
+  .piece h3{font-size:26px;font-weight:800;letter-spacing:-.4px;margin-bottom:8px;line-height:1.05}
+  .obj{color:var(--cyan);font-size:13.5px;font-weight:700;margin-bottom:16px}
+  .caption{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--magenta);border-radius:0 12px 12px 0;padding:18px 20px;font-size:15px;color:#e7eefc;white-space:pre-wrap}
+  .caption b{color:#fff}
+  .htag{color:var(--teal);font-weight:600}
+
+  /* wireframe */
+  .wf{aspect-ratio:4/5;background:linear-gradient(160deg,#0e2350,#0a1730);border:1px solid #2a3d66;border-radius:14px;position:relative;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:9px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+  .wf.r11{aspect-ratio:1/1}
+  .wf.mun:before{content:"";position:absolute;right:-40px;top:26%;width:230px;height:120px;background:var(--grad);opacity:.5;border-radius:60% 40% 50% 50%;transform:rotate(-20deg)}
+  .wf .wl{font-size:12px;font-weight:800;display:flex;gap:6px;align-items:center;z-index:2}
+  .wf .wl i{width:12px;height:12px;background:var(--grad);transform:rotate(45deg);border-radius:3px}
+  .wf .ph{flex:1;border:1px dashed #44598a;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#6f83ad;font-size:11.5px;text-align:center;padding:8px;z-index:2;background:rgba(255,255,255,.02)}
+  .wf .h{font-weight:800;font-size:19px;line-height:1;text-transform:uppercase;z-index:2}
+  .wf .gg{font-weight:800;font-size:22px;line-height:1;text-transform:lowercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;z-index:2}
+  .wf .badge{align-self:flex-start;font-size:10px;font-weight:800;padding:4px 10px;border-radius:14px;background:var(--grad);color:#06121f;z-index:2}
+  .wf .stk{display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+  .wf .stk span{font-size:9.5px;font-weight:800;padding:4px 9px;border-radius:13px;color:#06121f}
+  .wf .score{font-weight:800;font-size:18px;text-align:center;z-index:2}
+  .wf .dommi{position:absolute;right:12px;bottom:12px;font-size:28px;z-index:2}
+  .pills{display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+  .pills span{font-size:10px;font-weight:700;border:1px solid #3a4f7d;color:#bcd0f5;border-radius:14px;padding:4px 9px}
+  .wfnote{font-size:12px;color:var(--mut);margin-top:10px}
+
+  .pillarhead{display:flex;align-items:center;gap:14px;margin:46px 0 18px}
+  .pillarhead .dot{width:16px;height:16px;border-radius:50%}
+  .pillarhead h3{font-size:24px;font-weight:800}
+  .pillarhead .ev{font-size:12px;font-weight:800;color:#06121f;background:var(--cyan);padding:4px 10px;border-radius:20px}
+  .pillarhead .fb{background:var(--magenta)}
+
+  /* approval */
+  .approve{background:linear-gradient(160deg,#102a59,#0b1c3d);border:1px solid var(--line)}
+  .checklist{display:grid;gap:12px;margin:20px 0}
+  .check{display:flex;gap:12px;align-items:center;font-size:15px;color:#dce6fb}
+  .box{width:22px;height:22px;border:2px solid var(--teal);border-radius:6px;flex:none}
+  .sign{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px}
+  .sign .line{border-bottom:1px solid var(--line);height:46px}
+  .sign small{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+
+  footer{padding:40px 0;text-align:center;color:var(--mut2);font-size:13px}
+
+  @media print{
+    nav,.btn{display:none}
+    body{background:#fff;color:#0b1b3b}
+    section{border-color:#ddd;padding:30px 0;break-inside:avoid}
+    .card,.piece,.modebox,.approve{background:#f6f8fc;border-color:#ccd;color:#0b1b3b}
+    .caption{background:#fff;color:#0b1b3b}
+    h1,.kpi,.gg{color:#0b1b3b!important;-webkit-text-fill-color:#0b1b3b}
+  }
+  @media(max-width:760px){.g2,.g4,.piece,.sign{grid-template-columns:1fr}h1{font-size:46px}h2{font-size:30px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="brand"><span class="dia"></span>domun</div>
+  <div class="links">
+    <a href="#resumen">Resumen</a><a href="#pilares">Pilares</a><a href="#modos">Modos</a>
+    <a href="#calendario">Calendario</a><a href="#piezas">Piezas</a><a href="#aprobacion">Aprobación</a>
+  </div>
+  <button class="btn" onclick="window.print()">Descargar PDF</button>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero"><div class="wrap">
+  <div class="ribbon"></div>
+  <div class="eyebrow">Propuesta de campaña · para aprobación del cliente</div>
+  <h1>Campaña de redes<br><span class="g">Junio – Julio 2026</span></h1>
+  <p class="sub">Una campaña <b>mixta</b>: construye el producto y la marca todo el mes, y monta sobre el Mundial solo cuando suma. El fútbol es el gancho, no el discurso completo.</p>
+  <div class="tags">
+    <span class="pill grad">22 posts de feed</span>
+    <span class="pill">Stories</span><span class="pill">TikTok</span>
+    <span class="pill">4 pilares</span><span class="pill">Solo 27% Mundial</span>
+  </div>
+  <div class="doc-meta">
+    <div><b>Cliente</b>Domun.co</div>
+    <div><b>Periodo</b>11 jun – 19 jul 2026</div>
+    <div><b>Canales</b>Instagram · TikTok</div>
+    <div><b>Estado</b>Pendiente de aprobación</div>
+  </div>
+</div></header>
+
+<!-- RESUMEN -->
+<section id="resumen"><div class="wrap">
+  <div class="eyebrow">01 · Resumen</div>
+  <h2>Objetivo &amp; enfoque</h2>
+  <p class="sectlead">El objetivo es que más comercios creen su tienda y activen Dommi Chat Seller. La campaña mantiene un pulso constante de producto y educación, y aprovecha el Mundial como momento de máxima atención — sin convertir a Domun en una marca de fútbol.</p>
+  <div class="grid g2">
+    <div class="card"><div class="role" style="color:var(--cyan)">El qué</div><h3>Vender Domun, no solo el Mundial</h3><p>3 de los 4 pilares hablan del producto y su valor real (crear tienda, IA, atención, educación). El Mundial es un pilar más, no el tema de todo.</p></div>
+    <div class="card"><div class="role" style="color:var(--magenta)">El momento</div><h3>El Mundial como gancho</h3><p>Durante el torneo el país vive pegado al celular. Ahí entra el pilar Calendario con "Dommi se pone la 10 por tu tienda" en los días clave.</p></div>
+    <div class="card"><div class="role" style="color:var(--lila)">La idea puente</div><h3>"Una venta es un gol"</h3><p>Solo en el pilar Mundial: las notificaciones de venta se celebran como goles. Conecta el producto con la emoción del torneo.</p></div>
+    <div class="card"><div class="role" style="color:var(--teal)">El tono</div><h3>Claro y cercano</h3><p>En producto/educación: directo y útil. En Mundial: hincha y eufórico. Dos energías, una sola marca.</p></div>
+  </div>
+</div></section>
+
+<!-- PILARES -->
+<section id="pilares"><div class="wrap">
+  <div class="eyebrow">02 · Pilares de contenido</div>
+  <h2>Cuatro pilares</h2>
+  <p class="sectlead">Tres evergreen (viven todo el año) + uno de temporada (Mundial).</p>
+  <div class="grid g4">
+    <div class="card"><div class="role" style="color:var(--producto)">⚡ Producto</div><h3>La app</h3><p>Crear tu tienda en minutos, plantillas, IA, pagos, envíos, multicanal.</p></div>
+    <div class="card"><div class="role" style="color:var(--dommi)">💬 Dommi Chat Seller</div><h3>La IA vendedora</h3><p>Atiende por chat 24/7: responde, manda catálogo, guía hasta el pedido.</p></div>
+    <div class="card"><div class="role" style="color:var(--academy)">🎓 Domun Academy</div><h3>Educación</h3><p>Tips reales de e-commerce: fotos, precios, descripciones, atención.</p></div>
+    <div class="card" style="border-color:rgba(255,79,216,.4)"><div class="role" style="color:var(--mundial)">⚽ Calendario</div><h3>Mundial</h3><p>Único pilar con fútbol. "Dommi se pone la 10 por tu tienda" en días clave.</p></div>
+  </div>
+</div></section>
+
+<!-- MODOS -->
+<section id="modos"><div class="wrap">
+  <div class="eyebrow">03 · Sistema visual</div>
+  <h2>Dos modos, una marca</h2>
+  <p class="sectlead">Para que la mezcla se sienta fresca, cada universo tiene su propio look. Al hacer scroll se distingue al instante qué es producto y qué es Mundial.</p>
+  <div class="grid g2">
+    <div class="modebox prod"><div class="tag" style="color:var(--cyan)">Modo Producto · evergreen</div><h3>Limpio, app, útil</h3><p style="color:var(--mut);font-size:14.5px;margin-top:8px">Navy + degradado sutil como acento. Mockups de pantalla, mucho aire, UI clara. <b style="color:#fff">Dommi aparece como asistente amable — sin camiseta ni balón.</b> Cero fútbol.</p></div>
+    <div class="modebox mun"><div class="tag" style="color:var(--magenta)">Modo Mundial · solo Calendario</div><h3>Hincha, estadio, gol</h3><p style="color:var(--mut);font-size:14.5px;margin-top:8px">Energía de tribuna: cinta "10", marcador, camiseta, balón y stickers "nueva venta = gol". <b style="color:#fff">Dommi se pone la camiseta 10.</b></p></div>
+  </div>
+</div></section>
+
+<!-- NUMEROS -->
+<section><div class="wrap">
+  <div class="eyebrow">04 · La campaña en números</div>
+  <h2>Volumen &amp; balance</h2>
+  <div class="grid g4" style="margin-top:18px">
+    <div class="card"><div class="kpi">22</div><div class="kpi-lab">Posts de feed</div></div>
+    <div class="card"><div class="kpi">6</div><div class="kpi-lab">Solo de Mundial (27%)</div></div>
+    <div class="card"><div class="kpi">16</div><div class="kpi-lab">Producto · Chat · Academy</div></div>
+    <div class="card"><div class="kpi">~4</div><div class="kpi-lab">Posts por semana</div></div>
+  </div>
+  <p class="wfnote" style="margin-top:18px">Distribución: 5 Producto · 5 Dommi Chat · 6 Academy · 6 Mundial. Más Stories en días de partido y TikTok mixto 2×/semana.</p>
+</div></section>
+
+<!-- CALENDARIO -->
+<section id="calendario"><div class="wrap">
+  <div class="eyebrow">05 · Calendario maestro</div>
+  <h2>38 días · 22 piezas de feed</h2>
+  <p class="sectlead">Las filas resaltadas en rosa son las únicas de Mundial.</p>
+  <div id="caltable"></div>
+</div></section>
+
+<!-- PIEZAS -->
+<section id="piezas"><div class="wrap">
+  <div class="eyebrow">06 · Piezas · wireframe + caption</div>
+  <h2>Todas las piezas</h2>
+  <p class="sectlead">Cada pieza con su estructura visual propuesta, objetivo y caption final listo para publicar.</p>
+  <div id="pieces"></div>
+</div></section>
+
+<!-- STORIES / TIKTOK -->
+<section><div class="wrap">
+  <div class="eyebrow">07 · Stories &amp; TikTok</div>
+  <h2>Formatos de apoyo</h2>
+  <div class="grid g2">
+    <div class="card"><h3>📲 Stories (9:16)</h3>
+      <p style="margin-top:8px"><b style="color:#fff">Producto:</b> demo de la app paso a paso (crear tienda / activar Dommi Chat) + link.<br>
+      <b style="color:#fff">Academy:</b> quiz o tip rápido del carrusel de la semana.<br>
+      <b style="color:#fff">Mundial (días de partido):</b> countdown, encuesta de predicción, marcador en vivo, "nueva venta = gol".</p></div>
+    <div class="card"><h3>🎬 TikTok (9:16)</h3>
+      <p style="margin-top:8px"><b style="color:#fff">Producto:</b> "Crea tu tienda en 60s" · plantillas antes/después · un link, todos los canales.<br>
+      <b style="color:#fff">Dommi Chat:</b> "POV: tu tienda responde sola" · un día atendiendo con Dommi.<br>
+      <b style="color:#fff">Academy:</b> 3 errores de precios · fotos con el cel.<br>
+      <b style="color:#fff">Mundial (días clave):</b> manifiesto "Dommi se pone la 10" · gol = venta · cierre final.</p></div>
+  </div>
+</div></section>
+
+<!-- APROBACION -->
+<section id="aprobacion"><div class="wrap">
+  <div class="eyebrow">08 · Aprobación</div>
+  <h2>¿Aprobamos la campaña?</h2>
+  <div class="modebox approve" style="margin-top:18px">
+    <p style="color:var(--mut);font-size:15px">Al aprobar, confirmas el concepto, los pilares, el calendario y los captions de esta propuesta. Cualquier ajuste se documenta antes de pasar a producción de piezas finales.</p>
+    <div class="checklist">
+      <div class="check"><span class="box"></span> Concepto y enfoque mixto (producto + Mundial)</div>
+      <div class="check"><span class="box"></span> Los 4 pilares y su balance (solo 27% Mundial)</div>
+      <div class="check"><span class="box"></span> Calendario de 22 piezas (11 jun – 19 jul)</div>
+      <div class="check"><span class="box"></span> Captions y dirección visual de cada pieza</div>
+    </div>
+    <div class="sign">
+      <div><div class="line"></div><small>Nombre y cargo</small></div>
+      <div><div class="line"></div><small>Firma / fecha de aprobación</small></div>
+    </div>
+  </div>
+</div></section>
+
+<footer>Domun · Propuesta de campaña Junio–Julio 2026 · Documento de aprobación · "Dommi se pone la 10 por tu tienda"</footer>
+
+<script>
+const PILL={producto:{t:"⚡ Producto",c:"#39C6E0"},dommi:{t:"💬 Dommi Chat",c:"#9B8CFF"},academy:{t:"🎓 Academy",c:"#3FE0C7"},mundial:{t:"⚽ Mundial",c:"#FF4FD8"}};
+
+/* CALENDAR */
+const cal=[
+ ["M1","Jue 11 jun","mundial","Mundial","Feed 4:5","Lanzamiento ola Mundial"],
+ ["P1","Vie 12 jun","producto","Producto","Feed 1:1","Tu tienda online en minutos"],
+ ["A1","Sáb 13 jun","academy","Producto","Carrusel","Fotos de producto con el celular"],
+ ["D1","Lun 16 jun","dommi","Producto","Feed 4:5","Lanzamiento Dommi Chat Seller"],
+ ["M2","Mié 17 jun","mundial","Mundial","Feed 4:5","Reactivo debut Colombia 🇨🇴"],
+ ["P2","Vie 19 jun","producto","Producto","Feed 1:1","Plantillas para cada negocio"],
+ ["A2","Dom 21 jun","academy","Producto","Carrusel","3 errores al poner precios"],
+ ["D2","Lun 22 jun","dommi","Producto","Feed 4:5","Atención 24/7"],
+ ["M3","Mié 24 jun","mundial","Mundial","Feed 4:5","Mientras tú celebras, Dommi vende"],
+ ["P3","Vie 26 jun","producto","Producto","Feed 4:5","IA que arma tu catálogo"],
+ ["A3","Dom 28 jun","academy","Producto","Carrusel","Descripciones que venden"],
+ ["D3","Mar 30 jun","dommi","Producto","Feed 4:5","Manda catálogo y enlaces"],
+ ["P4","Mié 1 jul","producto","Producto","Feed 1:1","Pagos y envíos conectados"],
+ ["M4","Sáb 4 jul","mundial","Mundial","Feed 1:1","Marcador reactivo (plantilla)"],
+ ["A4","Dom 5 jul","academy","Producto","Carrusel","Responder rápido = más ventas"],
+ ["P5","Lun 7 jul","producto","Producto","Feed 1:1","Multicanal: un link en todos lados"],
+ ["D4","Mié 9 jul","dommi","Producto","Feed 4:5","Centraliza tus conversaciones"],
+ ["A5","Vie 11 jul","academy","Producto","Carrusel","Organiza tu catálogo"],
+ ["M5","Lun 13 jul","mundial","Mundial","Feed 4:5","Semifinales"],
+ ["D5","Mié 15 jul","dommi","Producto","Feed 4:5","Guía la compra hasta el pedido"],
+ ["A6","Vie 17 jul","academy","Producto","Carrusel","Atención que fideliza"],
+ ["M6","Dom 19 jul","mundial","Mundial","Feed 4:5","FINAL — cierre"],
+];
+let ct='<table><thead><tr><th>#</th><th>Fecha</th><th>Pilar</th><th>Modo</th><th>Formato</th><th>Pieza</th></tr></thead><tbody>';
+cal.forEach(r=>{const p=PILL[r[2]];ct+=`<tr class="${r[2]==='mundial'?'mun':''}"><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="tag" style="background:${p.c}">${p.t}</span></td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`;});
+ct+='</tbody></table>';
+document.getElementById('caltable').innerHTML=ct;
+
+/* PIECES */
+function wf(o){
+  const cls=(o.ratio==='11'?'r11 ':'')+(o.mode==='mun'?'mun':'');
+  let h=`<div class="wf ${cls}"><div class="wl"><i></i>domun</div>`;
+  (o.blocks||[]).forEach(b=>{
+    if(b.t==='badge')h+=`<div class="badge">${b.x}</div>`;
+    else if(b.t==='ph')h+=`<div class="ph">${b.x}</div>`;
+    else if(b.t==='h')h+=`<div class="h">${b.x}</div>`;
+    else if(b.t==='g')h+=`<div class="gg">${b.x}</div>`;
+    else if(b.t==='score')h+=`<div class="score">${b.x}</div>`;
+    else if(b.t==='pills')h+=`<div class="pills">${b.x.map(s=>`<span>${s}</span>`).join('')}</div>`;
+    else if(b.t==='stk')h+=`<div class="stk">${b.x.map((s,i)=>`<span style="background:${['#FFC83D','#2E7DF6','#FF4242','#fff'][i%4]}">${s}</span>`).join('')}</div>`;
+  });
+  if(o.dommi)h+=`<div class="dommi">${o.dommi}</div>`;
+  return h+'</div>';
+}
+
+const P=[
+ {pillar:'mundial',mode:'mun',fmt:'Feed 4:5',date:'M1 · 11 jun',title:'Lanzamiento ola Mundial',obj:'Abrir la ola de Mundial y plantar "Dommi se pone la 10".',
+  wfx:{mode:'mun',blocks:[{t:'ph',x:'FOTO hincha gritando gol'},{t:'h',x:'Hoy arranca<br>el Mundial'},{t:'g',x:'y tu tienda también juega'},{t:'stk',x:['Nueva venta','¡Goool!']}],dommi:'⚽'},
+  cap:`Arranca el Mundial ⚽ y mientras el país grita gol, tu tienda no puede quedarse muda.\nEste mes, <b>Dommi se pone la 10 — por tu tienda.</b> Quédate, que vienen jugadas. 👀\n<span class="htag">#DommiSePoneLa10 #PorTuTienda #Domun</span>`},
+
+ {pillar:'producto',mode:'prod',fmt:'Feed 1:1',date:'P1 · 12 jun',title:'Tu tienda online en minutos',obj:'Comunicar lo fácil y rápido de crear la tienda.',
+  wfx:{ratio:'11',blocks:[{t:'h',x:'Crea tu tienda<br>en minutos'},{t:'ph',x:'mockup celular · tienda ya creada'},{t:'pills',x:['plantillas','pagos','envíos']}],dommi:'🐹'},
+  cap:`Montar tu tienda online ya no es cosa de expertos ni de agencias. Con Domun eliges una plantilla, subes tus productos y conectas tus pagos — todo desde el celular. En minutos tienes tu tienda lista para vender. 🛍️\nEmpieza en domun.co\n<span class="htag">#Domun #TiendaOnline #Emprendimiento</span>`},
+
+ {pillar:'academy',mode:'prod',fmt:'Carrusel · 5',date:'A1 · 13 jun',title:'Fotos de producto con el celular',obj:'Aportar valor real (educación) sin fútbol.',
+  wfx:{blocks:[{t:'badge',x:'DOMUN ACADEMY'},{t:'h',x:'Fotos que<br>sí venden'},{t:'ph',x:'portada carrusel · Dommi asistente 📸'}]},
+  cap:`No necesitas cámara profesional para vender. 📸 Te enseñamos a tomar fotos de producto con tu celular que sí venden: luz natural, fondo limpio y ángulos clave. Desliza → y guárdalo.\n<span class="htag">#DomunAcademy #Emprendimiento #Ecommerce</span>`},
+
+ {pillar:'dommi',mode:'prod',fmt:'Feed 4:5',date:'D1 · 16 jun',title:'Lanzamiento Dommi Chat Seller',obj:'Lanzar el producto estrella y mover activación.',
+  wfx:{blocks:[{t:'badge',x:'NUEVO'},{t:'h',x:'Tu tienda<br>atiende sola'},{t:'ph',x:'mockup chat · pregunta → respuesta → pedido'},{t:'pills',x:['IA','24/7','WhatsApp']}],dommi:'🐹'},
+  cap:`Te presentamos <b>Dommi Chat Seller</b> 💬 — la IA que atiende tu tienda por chat como tu mejor vendedor: responde dudas, muestra tu catálogo, manda enlaces y guía a tu cliente hasta el pedido. Tú te enfocas en tu negocio; Dommi atiende.\nActívalo en domun.co\n<span class="htag">#DommiChatSeller #Domun #IA</span>`},
+
+ {pillar:'mundial',mode:'mun',fmt:'Feed 4:5',date:'M2 · 17 jun',title:'Reactivo debut Colombia',obj:'Sumarse a la conversación del partido de la Tricolor.',
+  wfx:{mode:'mun',blocks:[{t:'ph',x:'ambiente tricolor 🇨🇴'},{t:'score',x:'🇨🇴  —  · vs'},{t:'g',x:'hoy juega la tricolor'}],dommi:'⚽'},
+  cap:`¡Hoy juega la Tricolor! 🇨🇴 Tú a la tribuna, Dommi al chat: mientras gritas el gol, tus clientes siguen atendidos.\n¿Con quién la ves? 👇\n<span class="htag">#DommiSePoneLa10 #PorTuTienda #Domun</span>`},
+
+ {pillar:'producto',mode:'prod',fmt:'Feed 1:1',date:'P2 · 19 jun',title:'Plantillas para cada negocio',obj:'Mostrar variedad y personalización de plantillas.',
+  wfx:{ratio:'11',blocks:[{t:'h',x:'Una plantilla<br>para cada negocio'},{t:'ph',x:'grid 3 mockups: moda · comida · servicios'},{t:'pills',x:['elige','personaliza','publica']}]},
+  cap:`Cada negocio es distinto, tu tienda también. Plantillas listas para moda, comida, belleza, servicios y más. Elige una, cámbiale colores y logo, y publica. Sin diseñar desde cero. 🎨\ndomun.co\n<span class="htag">#Domun #Plantillas #Emprendimiento</span>`},
+
+ {pillar:'academy',mode:'prod',fmt:'Carrusel · 4',date:'A2 · 21 jun',title:'3 errores al poner precios',obj:'Educar sobre pricing y construir autoridad.',
+  wfx:{blocks:[{t:'badge',x:'DOMUN ACADEMY'},{t:'h',x:'3 errores<br>de precios'},{t:'ph',x:'tablero · 💸 antes/después'}]},
+  cap:`Poner precio no es "costo + lo que sea". 💸 3 errores que te hacen perder plata (y cómo corregirlos hoy). Desliza →\n<span class="htag">#DomunAcademy #Precios #Negocios</span>`},
+
+ {pillar:'dommi',mode:'prod',fmt:'Feed 4:5',date:'D2 · 22 jun',title:'Atención 24/7',obj:'Beneficio: no perder ventas fuera de horario.',
+  wfx:{blocks:[{t:'h',x:'Responde a<br>cualquier hora'},{t:'ph',x:'reloj + chats 8am · 3pm · 11pm respondidos'},{t:'pills',x:['instantáneo','7 días']}]},
+  cap:`Tus clientes escriben a cualquier hora — y muchas ventas se pierden por no responder a tiempo. Dommi Chat responde al instante, de día y de noche, los 7 días. Nunca más un "visto" que te cuesta una venta.\ndomun.co\n<span class="htag">#DommiChatSeller #AtenciónAlCliente #Domun</span>`},
+
+ {pillar:'mundial',mode:'mun',fmt:'Feed 4:5',date:'M3 · 24 jun',title:'Mientras tú celebras, Dommi vende',obj:'Reforzar la promesa central con emoción.',
+  wfx:{mode:'mun',blocks:[{t:'ph',x:'FOTO celebración hincha'},{t:'h',x:'mientras tú celebras'},{t:'g',x:'dommi vende'}],dommi:'🙌'},
+  cap:`El árbitro pita gol, tú saltas del sofá — y al mismo tiempo, sin que muevas un dedo: nueva venta. Mientras tú celebras, Dommi vende. ⚽\ndomun.co\n<span class="htag">#DommiVende #DommiSePoneLa10 #PorTuTienda</span>`},
+
+ {pillar:'producto',mode:'prod',fmt:'Feed 4:5',date:'P3 · 26 jun',title:'IA que arma tu catálogo',obj:'Mostrar la IA que redacta y ordena el catálogo.',
+  wfx:{blocks:[{t:'h',x:'La IA<br>escribe por ti'},{t:'ph',x:'antes: foto sola → después: ficha completa'},{t:'pills',x:['nombre','descripción','orden']}],dommi:'🤖'},
+  cap:`¿Te da pereza escribir las descripciones? La IA de Domun lo hace por ti: nombres, descripciones y orden de tu catálogo en segundos. Tú subes la foto, ella pone las palabras. 🤖\ndomun.co\n<span class="htag">#Domun #IA #Ecommerce</span>`},
+
+ {pillar:'academy',mode:'prod',fmt:'Carrusel · 4',date:'A3 · 28 jun',title:'Descripciones que venden',obj:'Enseñar a escribir copy de producto.',
+  wfx:{blocks:[{t:'badge',x:'DOMUN ACADEMY'},{t:'h',x:'Descripciones<br>que venden'},{t:'ph',x:'fórmula ✍️ beneficio + detalle + CTA'}]},
+  cap:`Una buena descripción vende sola. ✍️ La fórmula simple para escribir productos que el cliente quiere comprar: beneficio + detalle + llamado a la acción. Desliza →\n<span class="htag">#DomunAcademy #CopyParaVender #Ecommerce</span>`},
+
+ {pillar:'dommi',mode:'prod',fmt:'Feed 4:5',date:'D3 · 30 jun',title:'Manda catálogo y enlaces',obj:'Funcionalidad concreta: del chat al pedido.',
+  wfx:{blocks:[{t:'h',x:'Del chat<br>al pedido'},{t:'ph',x:'chat con tarjetas de producto + botón ver'}]},
+  cap:`Tu cliente pregunta "¿qué tienes?" y Dommi no lo deja esperando: le manda tu catálogo y el enlace directo al producto que busca. Del chat al pedido, sin vueltas. 🛍️\ndomun.co\n<span class="htag">#DommiChatSeller #Domun #Ecommerce</span>`},
+
+ {pillar:'producto',mode:'prod',fmt:'Feed 1:1',date:'P4 · 1 jul',title:'Pagos y envíos conectados',obj:'Comunicar pagos y logística integrados.',
+  wfx:{ratio:'11',blocks:[{t:'h',x:'Pagos y envíos<br>en un solo lugar'},{t:'ph',x:'tarjeta · PSE · contraentrega · envío → celular'}]},
+  cap:`Vender en línea sin complicaciones: Domun conecta tus pagos (tarjeta, PSE, contraentrega) y tus envíos en un solo lugar. Tu cliente compra fácil y a ti te llega la plata. 💳📦\ndomun.co\n<span class="htag">#Domun #PagosOnline #Ecommerce</span>`},
+
+ {pillar:'mundial',mode:'mun',fmt:'Feed 1:1',date:'M4 · 4 jul',title:'Marcador reactivo (plantilla)',obj:'Plantilla editable para días de partido · comunidad.',
+  wfx:{ratio:'11',mode:'mun',blocks:[{t:'score',x:'🇨🇴 2 — 1 🏴 · 90:15'},{t:'g',x:'Goooool!'},{t:'stk',x:['nueva venta','¡vendido!']}],dommi:'⚽'},
+  cap:`¡GOOOL! La selección gana y todos saltan. ¿Sabes qué más sonó? La campanita de una nueva venta. Cada gol, una celebración; cada venta, también. ¿Qué vendes tú? 👇\n<span class="htag">#DommiSePoneLa10 #PorTuTienda</span>`},
+
+ {pillar:'academy',mode:'prod',fmt:'Carrusel · 4',date:'A4 · 5 jul',title:'Responder rápido = más ventas',obj:'Tiempos de respuesta (puente natural a Dommi Chat).',
+  wfx:{blocks:[{t:'badge',x:'DOMUN ACADEMY'},{t:'h',x:'Responde<br>rápido'},{t:'ph',x:'⏱️ cronómetro + chat'}]},
+  cap:`El 80% de las ventas se decide en los primeros minutos de respuesta. ⏱️ Cómo atender rápido sin vivir pegado al celular (sí, Dommi ayuda). Desliza →\n<span class="htag">#DomunAcademy #AtenciónAlCliente</span>`},
+
+ {pillar:'producto',mode:'prod',fmt:'Feed 1:1',date:'P5 · 7 jul',title:'Multicanal: un link en todos lados',obj:'Mostrar que la tienda funciona en todos los canales.',
+  wfx:{ratio:'11',blocks:[{t:'h',x:'Un link,<br>todos tus canales'},{t:'ph',x:'link central → IG · WhatsApp · TikTok'}]},
+  cap:`Tu tienda Domun funciona en todas partes: pega tu link en la bio de Instagram, mándalo por WhatsApp, compártelo en TikTok. Una sola tienda, todos tus canales. 🔗\ndomun.co\n<span class="htag">#Domun #VenderOnline #Emprendimiento</span>`},
+
+ {pillar:'dommi',mode:'prod',fmt:'Feed 4:5',date:'D4 · 9 jul',title:'Centraliza tus conversaciones',obj:'Orden y escalabilidad vs. WhatsApp personal.',
+  wfx:{blocks:[{t:'h',x:'Adiós al caos<br>del WhatsApp'},{t:'ph',x:'izq caótico ❌ → der panel ordenado ✅'}]},
+  cap:`Se acabó el caos del WhatsApp personal lleno de pedidos mezclados. Dommi centraliza todas tus conversaciones en una sola plataforma: ordenado, con historial y listo para crecer.\ndomun.co\n<span class="htag">#DommiChatSeller #Emprendimiento #Domun</span>`},
+
+ {pillar:'academy',mode:'prod',fmt:'Carrusel · 5',date:'A5 · 11 jul',title:'Organiza tu catálogo',obj:'Enseñar a categorizar el catálogo.',
+  wfx:{blocks:[{t:'badge',x:'DOMUN ACADEMY'},{t:'h',x:'Organiza<br>tu catálogo'},{t:'ph',x:'🗂️ categorías ordenadas'}]},
+  cap:`Un catálogo desordenado espanta clientes. 🗂️ Cómo organizar tus productos por categorías para que encuentren (y compren) más rápido. Desliza →\n<span class="htag">#DomunAcademy #Ecommerce #Emprendimiento</span>`},
+
+ {pillar:'mundial',mode:'mun',fmt:'Feed 4:5',date:'M5 · 13 jul',title:'Semifinales',obj:'Subir la épica hacia el cierre del torneo.',
+  wfx:{mode:'mun',blocks:[{t:'ph',x:'FOTO intensa estadio'},{t:'h',x:'Las tiendas también'},{t:'g',x:'juegan finales'}],dommi:'⚽'},
+  cap:`Quedan los duros y cada balón pesa una final. Con Dommi de 10, tu tienda no falla un pase. Faltan días para la gran final ⚽\n<span class="htag">#DommiSePoneLa10 #PorTuTienda #Domun</span>`},
+
+ {pillar:'dommi',mode:'prod',fmt:'Feed 4:5',date:'D5 · 15 jul',title:'Guía la compra hasta el pedido',obj:'Mostrar que Dommi cierra, no solo responde.',
+  wfx:{blocks:[{t:'h',x:'Acompaña<br>hasta la venta'},{t:'ph',x:'duda → recomendación → pedido confirmado ✅'}]},
+  cap:`Dommi no solo responde: acompaña a tu cliente paso a paso hasta cerrar el pedido — como un vendedor experto que nunca se cansa. Más conversaciones convertidas en ventas.\ndomun.co\n<span class="htag">#DommiChatSeller #Domun #IA</span>`},
+
+ {pillar:'academy',mode:'prod',fmt:'Carrusel · 4',date:'A6 · 17 jul',title:'Atención que fideliza',obj:'Cerrar el pilar Academy con retención.',
+  wfx:{blocks:[{t:'badge',x:'DOMUN ACADEMY'},{t:'h',x:'Atención<br>que fideliza'},{t:'ph',x:'🔁 comprador → cliente fiel'}]},
+  cap:`Vender una vez es fácil; que vuelvan, ese es el negocio. 🔁 4 gestos de atención que convierten un comprador en cliente fiel. Desliza →\n<span class="htag">#DomunAcademy #ClientesFieles #Negocios</span>`},
+
+ {pillar:'mundial',mode:'mun',fmt:'Feed 4:5',date:'M6 · 19 jul',title:'FINAL — cierre',obj:'Cerrar la campaña el día de la final.',
+  wfx:{mode:'mun',blocks:[{t:'ph',x:'FOTO celebración + confeti dorado'},{t:'h',x:'Hoy se define todo'},{t:'g',x:'tu tienda ya ganó'}],dommi:'🏆'},
+  cap:`Hoy se define todo 🏆. Pase lo que pase en la cancha, las tiendas que se pusieron la 10 con Dommi ya ganaron su mes: más ventas y cero clientes perdidos. Gracias por jugar este Mundial con nosotros.\ndomun.co\n<span class="htag">#DommiSePoneLa10 #PorTuTienda #Domun</span>`},
+];
+
+const order=['producto','dommi','academy','mundial'];
+const names={producto:'⚡ Producto · la app',dommi:'💬 Dommi Chat Seller',academy:'🎓 Domun Academy',mundial:'⚽ Calendario · Mundial'};
+let out='';
+order.forEach(pk=>{
+  const pc=PILL[pk].c;
+  out+=`<div class="pillarhead"><span class="dot" style="background:${pc}"></span><h3>${names[pk]}</h3>`;
+  out+= pk==='mundial' ? `<span class="ev fb">Modo Mundial · con fútbol</span>` : `<span class="ev">Modo Producto · sin fútbol</span>`;
+  out+=`</div>`;
+  P.filter(p=>p.pillar===pk).forEach(p=>{
+    const pc2=PILL[p.pillar].c;
+    out+=`<div class="piece ${p.mode==='mun'?'mun':''}">
+      <div>${wf(p.wfx)}<div class="wfnote">Wireframe propuesto · ${p.fmt}</div></div>
+      <div>
+        <div class="chips"><span class="chip" style="background:${pc2};color:#06121f">${PILL[p.pillar].t}</span>
+        <span class="chip out">${p.fmt}</span><span class="chip out">${p.date}</span>
+        <span class="chip out">${p.mode==='mun'?'Modo Mundial':'Modo Producto'}</span></div>
+        <h3>${p.title}</h3>
+        <div class="obj">🎯 ${p.obj}</div>
+        <div class="caption">${p.cap}</div>
+      </div>
+    </div>`;
+  });
+});
+document.getElementById('pieces').innerHTML=out;
+</script>
+</body>
+</html>
